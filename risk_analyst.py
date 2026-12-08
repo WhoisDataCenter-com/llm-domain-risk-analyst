@@ -10,6 +10,10 @@ Works with any OpenAI-compatible chat endpoint, hosted or local.
 """
 import argparse, json, os, sys, urllib.parse, urllib.request
 
+_opener = urllib.request.build_opener()
+_opener.addheaders = [("User-Agent", "wdc-llm-domain-risk-analyst/0.1")]
+urllib.request.install_opener(_opener)
+
 API = "https://api.whoisdatacenter.com/v4/domain"
 PERSONAL = ("email", "phone", "fax", "street", "address", "zip", "postal", "registrant_name",
             "administrative", "technical", "billing")
